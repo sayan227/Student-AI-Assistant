@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b3f">
+<title>Student AI Assistant</title>
+<style>
+:root{--bg:#f4f7ff;--card:#fff;--ink:#17213b;--muted:#66718a;--line:#e4e9f4;--blue:#4967f5;--blue2:#6d82ff;--soft:#eef1ff;--shadow:0 12px 35px #1725540c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{background:radial-gradient(circle at 80% 0,#405ee9 0,#1b2c68 36%,#101b3f 75%);color:#fff;padding:25px 20px 54px}
+.top{max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:23px}
+.brand strong{font-size:19px}.brand small{display:block;color:#cbd5ff;margin-top:3px}
+.top button{border:1px solid #ffffff55;background:#ffffff16;color:#fff;padding:9px 13px;border-radius:10px;cursor:pointer}
+.hero{max-width:1160px;margin:40px auto 0}.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.1;max-width:720px;margin:0 0 12px}.hero p{color:#dbe3ff;max-width:650px;line-height:1.6;margin:0}
+main{max-width:1160px;margin:-25px auto 0;padding:0 18px 36px}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:18px;align-items:start}
+.sidebar,.workspace,.stat,.feature-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.sidebar{padding:13px;position:sticky;top:14px}.nav-title{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px;padding:9px 10px}
+.nav{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:12px;color:#46516b;font-weight:650;cursor:pointer;margin:2px 0}
+.nav:hover,.nav.active{background:var(--soft);color:var(--blue)}.nav span:first-child{font-size:18px;width:24px}
+.side-note{margin:16px 4px 4px;padding:13px;border-radius:13px;background:#f7f8fc;color:var(--muted);font-size:12px;line-height:1.5}
+.workspace{padding:clamp(16px,3vw,28px);min-height:560px}
+.page{display:none}.page.active{display:block}
+.heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:20px}.heading h2{font-size:24px;margin:0 0 6px}.heading p{margin:0;color:var(--muted);line-height:1.5;font-size:14px}
+.badge{white-space:nowrap;background:#eaf8f0;color:#16824b;border-radius:30px;padding:7px 10px;font-size:11px;font-weight:800}
+label{display:block;font-weight:700;font-size:13px;margin:15px 0 8px}
+textarea,input[type=text],select{width:100%;border:1px solid #d9e0ed;border-radius:12px;padding:13px;font:inherit;color:var(--ink);background:#fff;outline:none}
+textarea{min-height:155px;resize:vertical;line-height:1.55}textarea:focus,input:focus,select:focus{border-color:#8293ff;box-shadow:0 0 0 3px #4967f51a}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:11px;padding:12px 17px;background:var(--blue);color:white;font-weight:750;cursor:pointer;margin-top:13px}.btn:hover{background:#3855e7}.btn:disabled{opacity:.6;cursor:wait}.btn.light{background:var(--soft);color:#3d55d9}.btn.ghost{background:#f1f3f8;color:#46516b}
+.output{white-space:pre-wrap;line-height:1.65;background:#f8faff;border:1px solid var(--line);border-radius:13px;padding:16px;margin-top:16px;min-height:72px;overflow-wrap:anywhere}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:9px}
+.chatbox{height:330px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fafbff;padding:14px}
+.msg{max-width:88%;padding:11px 13px;border-radius:14px;margin:9px 0;white-space:pre-wrap;line-height:1.55;font-size:14px}.msg.ai{background:#fff;border:1px solid var(--line)}.msg.user{background:#e9edff;color:#263a9a;margin-left:auto}
+.chat-input{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:10px}.chat-input textarea{min-height:54px;height:54px;max-height:120px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{padding:15px}.stat b{font-size:22px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.feature-card{padding:16px;box-shadow:none}.feature-card .ico{font-size:22px}.feature-card h3{font-size:15px;margin:8px 0 5px}.feature-card p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.quiz-item{padding:14px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fff}.quiz-item p{font-weight:700;margin:0 0 10px}.quiz-item label{font-weight:500;margin:8px 0;display:flex;gap:8px;align-items:center}.quiz-item input{width:auto}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:3px}.nav-title,.side-note{display:none}.nav{padding:10px;font-size:13px}.stats{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:520px){header{padding-bottom:45px}.hero{margin-top:30px}.hero h1{font-size:30px}.workspace{padding:15px}.heading{display:block}.badge{display:inline-block;margin-top:10px}.cards{grid-template-columns:1fr}.chat-input{grid-template-columns:1fr}.chat-input .btn{margin-top:0}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand"><div class="logo">🎓</div><div><strong>Student AI Assistant</strong><small>ГИК 26-1 · Оқу көмекшісі</small></div></div>
+  <button id="langBtn" type="button">Қазақша / Русский</button>
+ </div>
+ <div class="hero"><h1 id="heroTitle">Оқуды жеңілдететін ақылды көмекші</h1><p id="heroText">Сұрақ қойыңыз, лекцияны қысқартыңыз, күрделі тақырыпты түсініңіз және біліміңізді тест арқылы тексеріңіз.</p></div>
+</header>
+<main>
+<div class="layout">
+ <aside class="sidebar">
+  <div class="nav-title" id="menuLabel">НЕГІЗГІ БӨЛІМДЕР</div>
+  <button class="nav active" data-page="home"><span>🏠</span><span data-kk="Басты бет" data-ru="Главная">Басты бет</span></button>
+  <button class="nav" data-page="chat"><span>💬</span><span data-kk="AI көмекші" data-ru="AI помощник">AI көмекші</span></button>
+  <button class="nav" data-page="summary"><span>📝</span><span data-kk="Лекцияны қысқарту" data-ru="Краткое содержание">Лекцияны қысқарту</span></button>
+  <button class="nav" data-page="explain"><span>💡</span><span data-kk="Тақырыпты түсіндіру" data-ru="Объяснение темы">Тақырыпты түсіндіру</span></button>
+  <button class="nav" data-page="test"><span>📚</span><span data-kk="Тест құрастыру" data-ru="Создать тест">Тест құрастыру</span></button>
+  <div class="side-note" id="sideNote">Оқу көмекшісі. AI жауаптарын оқытушы материалымен салыстырып тексеріңіз.</div>
+ </aside>
+ <section class="workspace">
+  <div class="page active" id="home">
+   <div class="heading"><div><h2 id="welcome">Қош келдіңіз!</h2><p id="welcomeSub">Оқу жұмысыңызды бір жерден бастаңыз.</p></div><span class="badge" id="statusBadge">● Жүйе дайын</span></div>
+   <div class="stats"><div class="stat"><b>4</b><span id="stat1">Негізгі құрал</span></div><div class="stat"><b>2</b><span id="stat2">Тіл</span></div><div class="stat"><b>24/7</b><span id="stat3">Қолжетімділік</span></div></div>
+   <div class="cards">
+    <div class="feature-card"><div class="ico">💬</div><h3>AI Chat</h3><p id="homeChat">Оқу тақырыптары бойынша сұрақ қойып, жауап алыңыз.</p><button class="btn light" data-open="chat" id="openChat">Ашу →</button></div>
+    <div class="feature-card"><div class="ico">📝</div><h3>Lecture Summary</h3><p id="homeSummary">Ұзақ лекциядан қысқаша мазмұн алыңыз.</p><button class="btn light" data-open="summary" id="openSummary">Ашу →</button></div>
+    <div class="feature-card"><div class="ico">💡</div><h3>AI Explainer</h3><p id="homeExplain">Күрделі ұғымдарды қарапайым тілмен түсініңіз.</p><button class="btn light" data-open="explain" id="openExplain">Ашу →</button></div>
+    <div class="feature-card"><div class="ico">📚</div><h3>AI Test</h3><p id="homeTest">Оқу мәтіні негізінде тест құрастырыңыз.</p><button class="btn light" data-open="test" id="openTest">Ашу →</button></div>
+   </div>
+   <p class="hint" id="setupHint">Ескерту: AI функцияларын іске қосу үшін сайт серверіне API кілті орнатылуы керек. Кілтті сайттың HTML файлына жазбаңыз.</p>
+  </div>
+  <div class="page" id="chat">
+   <div class="heading"><div><h2 id="chatTitle">💬 AI көмекші</h2><p id="chatDesc">Кез келген оқу сұрағыңызды жазыңыз.</p></div></div>
+   <div class="chatbox" id="chatbox"><div class="msg ai" id="chatWelcome">Сәлем! Мен Student AI Assistant көмекшісімін. Қандай тақырыпты түсіндірейін?</div></div>
+   <div class="chat-input"><textarea id="question" placeholder="Сұрағыңызды жазыңыз..." rows="1"></textarea><button class="btn" id="sendBtn">Жіберу ↑</button></div>
+   <p class="hint" id="chatHint">Жеке деректерді немесе құпия ақпаратты жібермеңіз.</p>
+  </div>
+  <div class="page" id="summary">
+   <div class="heading"><div><h2>📝 <span id="summaryTitle">Лекцияны қысқарту</span></h2><p id="summaryDesc">Мәтінді енгізіңіз немесе TXT файлын жүктеңіз.</p></div></div>
+   <label id="lectureLabel" for="lecture">Лекция мәтіні</label><textarea id="lecture" placeholder="Лекция мәтінін осында қойыңыз..."></textarea>
+   <div class="row"><label class="btn light" for="txtFile" style="margin:12px 0 0;cursor:pointer" id="uploadLabel">TXT файл жүктеу</label><input id="txtFile" type="file" accept=".txt,text/plain" hidden><button class="btn" id="summaryBtn">Қысқарту</button><button class="btn ghost" id="clearSummary">Тазалау</button></div>
+   <div class="output" id="summaryOut">Нәтиже осында көрсетіледі.</div>
+  </div>
+  <div class="page" id="explain">
+   <div class="heading"><div><h2>💡 <span id="explainTitle">Тақырыпты түсіндіру</span></h2><p id="explainDesc">Қиын тақырыпты қарапайым тілмен түсіндіріңіз.</p></div></div>
+   <label id="topicLabel" for="topic">Тақырып немесе термин</label><input id="topic" type="text" placeholder="Мысалы: Машиналық оқыту">
+   <label id="levelLabel" for="level">Түсіндіру деңгейі</label><select id="level"><option value="beginner">Қарапайым тілмен</option><option value="student">Студент деңгейінде</option><option value="detailed">Толық түсіндірме</option></select>
+   <button class="btn" id="explainBtn">Түсіндіріп беру</button><div class="output" id="explainOut">Түсіндірме осында көрсетіледі.</div>
+  </div>
+  <div class="page" id="test">
+   <div class="heading"><div><h2>📚 <span id="testTitle">Тест құрастыру</span></h2><p id="testDesc">Лекция мәтіні негізінде көп таңдаулы тест жасаңыз.</p></div></div>
+   <label id="testTextLabel" for="testText">Оқу мәтіні</label><textarea id="testText" placeholder="Тест жасалатын мәтінді енгізіңіз..."></textarea>
+   <label id="countLabel" for="count">Сұрақ саны</label><select id="count"><option>5</option><option>10</option><option>15</option></select>
+   <button class="btn" id="testBtn">Тест жасау</button><div id="testOut" class="output">Тест осында көрсетіледі.</div>
+  </div>
+ </section>
+</div>
+</main>
+<footer>Student AI Assistant · Оқу жобасының жұмыс прототипі · 2026</footer>
+<script>
+let lang='kk', history=[];
+const $=id=>document.getElementById(id);
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.open)));
+function addMessage(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('chatbox').appendChild(d);$('chatbox').scrollTop=$('chatbox').scrollHeight;return d;}
+async function askAI(task,input,extra={}){
+ const response=await fetch('/.netlify/functions/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task,input,language:lang,...extra})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error|| (lang==='kk'?'Серверден жауап алу мүмкін болмады.':'Не удалось получить ответ от сервера.'));
+ return data;
+}
+function errText(e){return e.message||'Қате орын алды.'}
+async function sendChat(){
+ const q=$('question').value.trim();if(!q)return;
+ $('question').value='';addMessage(q,'user');const wait=addMessage(lang==='kk'?'Жауап дайындалып жатыр...':'Готовлю ответ...','ai');$('sendBtn').disabled=true;
+ try{const d=await askAI('chat',q,{history:history.slice(-8)});wait.textContent=d.answer;history.push({role:'user',content:q},{role:'assistant',content:d.answer});}
+ catch(e){wait.textContent=errText(e);}finally{$('sendBtn').disabled=false;}
+}
+$('sendBtn').addEventListener('click',sendChat);$('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();}});
+$('txtFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('lecture').value=await f.text();});
+$('clearSummary').addEventListener('click',()=>{$('lecture').value='';$('summaryOut').textContent='';$('txtFile').value='';});
+$('summaryBtn').addEventListener('click',async()=>{const t=$('lecture').value.trim();if(!t){$('summaryOut').textContent=lang==='kk'?'Алдымен лекция мәтінін енгізіңіз.':'Сначала вставьте текст лекции.';return;}const b=$('summaryBtn');b.disabled=true;$('summaryOut').textContent=lang==='kk'?'Қысқартылып жатыр...':'Сокращаю текст...';try{const d=await askAI('summary',t);$('summaryOut').textContent=d.answer;}catch(e){$('summaryOut').textContent=errText(e);}finally{b.disabled=false;}});
+$('explainBtn').addEventListener('click',async()=>{const t=$('topic').value.trim();if(!t){$('explainOut').textContent=lang==='kk'?'Тақырыпты енгізіңіз.':'Введите тему.';return;}const b=$('explainBtn');b.disabled=true;$('explainOut').textContent='...';try{const d=await askAI('explain',t,{level:$('level').value});$('explainOut').textContent=d.answer;}catch(e){$('explainOut').textContent=errText(e);}finally{b.disabled=false;}});
+$('testBtn').addEventListener('click',async()=>{const t=$('testText').value.trim();if(!t){$('testOut').textContent=lang==='kk'?'Алдымен оқу мәтінін енгізіңіз.':'Сначала вставьте учебный текст.';return;}const b=$('testBtn');b.disabled=true;$('testOut').textContent='...';try{const d=await askAI('test',t,{count:Number($('count').value)});renderQuiz(d.questions||[]);}catch(e){$('testOut').textContent=errText(e);}finally{b.disabled=false;}});
+function renderQuiz(items){const out=$('testOut');out.innerHTML='';if(!items.length){out.textContent=lang==='kk'?'Тест сұрақтары алынбады. Қайта көріңіз.':'Не удалось создать вопросы. Попробуйте ещё раз.';return;}items.forEach((q,i)=>{const box=document.createElement('div');box.className='quiz-item';const p=document.createElement('p');p.textContent=(i+1)+'. '+q.question;box.appendChild(p);(q.options||[]).forEach((opt,j)=>{const l=document.createElement('label'),r=document.createElement('input');r.type='radio';r.name='q'+i;r.value=j;l.append(r,document.createTextNode(opt));box.appendChild(l);});q._correct=Number(q.correct);box.dataset.correct=q._correct;out.appendChild(box);});const btn=document.createElement('button');btn.className='btn';btn.textContent=lang==='kk'?'Жауаптарды тексеру':'Проверить ответы';btn.onclick=()=>{let score=0;out.querySelectorAll('.quiz-item').forEach((box,i)=>{const picked=box.querySelector('input:checked');if(picked&&Number(picked.value)===Number(box.dataset.correct))score++;});const result=document.createElement('div');result.className='output';result.textContent=(lang==='kk'?'Нәтиже: ':'Результат: ')+score+'/'+items.length;btn.after(result);btn.disabled=true;};out.appendChild(btn);}
+const translations={
+ ru:{heroTitle:'Умный помощник для учёбы',heroText:'Задавайте вопросы, сокращайте лекции, разбирайте сложные темы и проверяйте знания с помощью тестов.',menuLabel:'ОСНОВНЫЕ РАЗДЕЛЫ',sideNote:'Учебный помощник. Проверяйте ответы AI по материалам преподавателя.',welcome:'Добро пожаловать!',welcomeSub:'Начните учебную работу в одном месте.',statusBadge:'● Система готова',stat1:'Основных инструмента',stat2:'Языка',stat3:'Доступность',homeChat:'Задавайте вопросы по учебным темам и получайте ответы.',homeSummary:'Получайте краткое содержание длинной лекции.',homeExplain:'Разбирайте сложные понятия простым языком.',homeTest:'Создавайте тесты на основе учебного текста.',setupHint:'Примечание: для AI-функций нужно добавить API-ключ на сервере. Не вставляйте ключ в HTML-файл.',chatTitle:'💬 AI помощник',chatDesc:'Напишите любой учебный вопрос.',chatWelcome:'Здравствуйте! Я Student AI Assistant. Какую тему объяснить?',chatHint:'Не отправляйте личные или конфиденциальные данные.',summaryTitle:'Краткое содержание лекции',summaryDesc:'Вставьте текст или загрузите TXT-файл.',lectureLabel:'Текст лекции',uploadLabel:'Загрузить TXT',summaryBtn:'Сократить',clearSummary:'Очистить',explainTitle:'Объяснение темы',explainDesc:'Объясните сложную тему простым языком.',topicLabel:'Тема или термин',levelLabel:'Уровень объяснения',explainBtn:'Объяснить',testTitle:'Создать тест',testDesc:'Создайте тест с вариантами ответов по тексту лекции.',testTextLabel:'Учебный текст',countLabel:'Количество вопросов',testBtn:'Создать тест',openChat:'Открыть →',openSummary:'Открыть →',openExplain:'Открыть →',openTest:'Открыть →'},
+ kk:{heroTitle:'Оқуды жеңілдететін ақылды көмекші',heroText:'Сұрақ қойыңыз, лекцияны қысқартыңыз, күрделі тақырыпты түсініңіз және біліміңізді тест арқылы тексеріңіз.',menuLabel:'НЕГІЗГІ БӨЛІМДЕР',sideNote:'Оқу көмекшісі. AI жауаптарын оқытушы материалымен салыстырып тексеріңіз.',welcome:'Қош келдіңіз!',welcomeSub:'Оқу жұмысыңызды бір жерден бастаңыз.',statusBadge:'● Жүйе дайын',stat1:'Негізгі құрал',stat2:'Тіл',stat3:'Қолжетімділік',homeChat:'Оқу тақырыптары бойынша сұрақ қойып, жауап алыңыз.',homeSummary:'Ұзақ лекциядан қысқаша мазмұн алыңыз.',homeExplain:'Күрделі ұғымдарды қарапайым тілмен түсініңіз.',homeTest:'Оқу мәтіні негізінде тест құрастырыңыз.',setupHint:'Ескерту: AI функцияларын іске қосу үшін сайт серверіне API кілті орнатылуы керек. Кілтті сайттың HTML файлына жазбаңыз.',chatTitle:'💬 AI көмекші',chatDesc:'Кез келген оқу сұрағыңызды жазыңыз.',chatWelcome:'Сәлем! Мен Student AI Assistant көмекшісімін. Қандай тақырыпты түсіндірейін?',chatHint:'Жеке деректерді немесе құпия ақпаратты жібермеңіз.',summaryTitle:'Лекцияны қысқарту',summaryDesc:'Мәтінді енгізіңіз немесе TXT файлын жүктеңіз.',lectureLabel:'Лекция мәтіні',uploadLabel:'TXT файл жүктеу',summaryBtn:'Қысқарту',clearSummary:'Тазалау',explainTitle:'Тақырыпты түсіндіру',explainDesc:'Қиын тақырыпты қарапайым тілмен түсіндіріңіз.',topicLabel:'Тақырып немесе термин',levelLabel:'Түсіндіру деңгейі',explainBtn:'Түсіндіріп беру',testTitle:'Тест құрастыру',testDesc:'Лекция мәтіні негізінде көп таңдаулы тест жасаңыз.',testTextLabel:'Оқу мәтіні',countLabel:'Сұрақ саны',testBtn:'Тест жасау',openChat:'Ашу →',openSummary:'Ашу →',openExplain:'Ашу →',openTest:'Ашу →'}
+};
+function setLang(){const t=translations[lang];Object.entries(t).forEach(([id,v])=>{if($(id))$(id).textContent=v;});document.querySelectorAll('[data-kk]').forEach(el=>el.textContent=el.dataset[lang]);$('question').placeholder=lang==='kk'?'Сұрағыңызды жазыңыз...':'Напишите вопрос...';$('lecture').placeholder=lang==='kk'?'Лекция мәтінін осында қойыңыз...':'Вставьте текст лекции...';$('topic').placeholder=lang==='kk'?'Мысалы: Машиналық оқыту':'Например: Машинное обучение';$('testText').placeholder=lang==='kk'?'Тест жасалатын мәтінді енгізіңіз...':'Вставьте текст для создания теста...';$('chatbox').firstElementChild.textContent=t.chatWelcome;}
+$('langBtn').addEventListener('click',()=>{lang=lang==='kk'?'ru':'kk';setLang();});
+setLang();
+</script>
+</body></html>
